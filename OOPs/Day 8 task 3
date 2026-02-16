@@ -1,0 +1,15 @@
+def admin_only(func):
+    def wrapper(username, *args, **kwargs):
+        if username == "admin":
+            return func(username, *args, **kwargs)
+        else:
+            print("Access Denied")
+    return wrapper
+
+@admin_only
+def dashboard(username):
+    print("Welcome to the Admin Dashboard!")
+
+# Testing
+dashboard("admin")   # Allowed
+dashboard("guest")   # Access Denied

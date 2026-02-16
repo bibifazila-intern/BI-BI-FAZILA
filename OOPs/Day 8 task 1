@@ -1,0 +1,30 @@
+from abc import ABC, abstractmethod
+
+# Abstract class
+class Animal(ABC):
+    
+    @abstractmethod
+    def sound(self):
+        pass
+    
+    def sleep(self):
+        print("Sleeping...")
+
+# Child classes
+class Dog(Animal):
+    def sound(self):
+        print("Bark")
+
+class Cat(Animal):
+    def sound(self):
+        print("Meow")
+
+class Cow(Animal):
+    def sound(self):
+        print("Moo")
+
+# Testing
+animals = [Dog(), Cat(), Cow()]
+for animal in animals:
+    animal.sound()
+    animal.sleep()
