@@ -1,0 +1,6 @@
+class Mobile: 
+    def __init__(self, brand, price): 
+        self.brand = brand 
+        self.price = price 
+    def __gt__(self, other): 
+        return self.price > other.price
